@@ -196,7 +196,7 @@ ai-migrate evaluate --vault prompt_vault/prompts.yml
 ai-migrate report --vault prompt_vault/prompts.yml --workflows samples/workflows.yml --integrations samples/integrations.yml
 ```
 
-## Production deployment checklist
+## Deployment checklist
 
 Before deploying:
 
