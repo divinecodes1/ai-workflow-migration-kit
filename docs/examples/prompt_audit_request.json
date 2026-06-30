@@ -1,0 +1,9 @@
+{
+  "id": "prompt-001",
+  "title": "Support Summary",
+  "owner": "Support Operations",
+  "use_case": "Summarize support chat",
+  "content": "Role: You are a support assistant. Context: The user provides a chat transcript. Task: Summarize the issue. Constraints: Keep under 100 words. Output: Return 3 bullet points.",
+  "expected_output": "3 bullet points",
+  "tags": ["support"]
+}

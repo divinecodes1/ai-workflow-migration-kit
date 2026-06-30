@@ -1,0 +1,24 @@
+integrations:
+  - id: integration-001
+    name: CRM Ticket Export
+    source_platform: Old AI Platform
+    target_platform: New AI Platform
+    authentication: API token
+    migration_status: ready
+    notes: Service account exists in both platforms.
+
+  - id: integration-002
+    name: Observability Dashboard Notes
+    source_platform: Old AI Platform
+    target_platform: New AI Platform
+    authentication: OAuth2
+    migration_status: in-progress
+    notes: OAuth app must be recreated and tested.
+
+  - id: integration-003
+    name: Campaign Asset Library
+    source_platform: Old AI Platform
+    target_platform: New AI Platform
+    authentication: SSO
+    migration_status: blocked
+    notes: Generated image archive export is incomplete.

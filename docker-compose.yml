@@ -1,0 +1,36 @@
+services:
+  api:
+    build: .
+    container_name: ai-workflow-migration-api
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: docker
+      APP_DEBUG: "false"
+      APP_API_AUTH_ENABLED: "true"
+      APP_API_KEY: "change-me"
+      APP_DATABASE_URL: "postgresql+asyncpg://migration:migration@postgres:5432/migration"
+      APP_LOG_LEVEL: "INFO"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: ai-workflow-migration-postgres
+    environment:
+      POSTGRES_USER: migration
+      POSTGRES_PASSWORD: migration
+      POSTGRES_DB: migration
+    ports:
+      - "5432:5432"
+    volumes:
+      - migration_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U migration -d migration"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  migration_pgdata:

@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-workflow-migration-api
+  namespace: ai-migration
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-workflow-migration-api
+  template:
+    metadata:
+      labels:
+        app: ai-workflow-migration-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/parthgoswami042/ai-workflow-migration-platform:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: ai-migration-config
+            - secretRef:
+                name: ai-migration-secret
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

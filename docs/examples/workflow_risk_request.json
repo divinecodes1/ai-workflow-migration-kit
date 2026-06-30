@@ -1,0 +1,11 @@
+{
+  "id": "workflow-001",
+  "name": "devops-incident-analysis",
+  "owner": "Platform Engineering",
+  "business_criticality": "high",
+  "prompts": ["prompt-002"],
+  "shared_assets": ["incident-template"],
+  "integrations": ["observability-api"],
+  "has_parallel_run_plan": false,
+  "tested_with_real_workflow": false
+}

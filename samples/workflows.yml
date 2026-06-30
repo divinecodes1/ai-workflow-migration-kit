@@ -1,0 +1,41 @@
+workflows:
+  - id: workflow-001
+    name: customer-support-summary
+    owner: Support Operations
+    business_criticality: low
+    prompts:
+      - prompt-001
+    shared_assets:
+      - support-summary-template
+    integrations:
+      - integration-001
+    has_parallel_run_plan: true
+    tested_with_real_workflow: true
+
+  - id: workflow-002
+    name: devops-incident-analysis
+    owner: Platform Engineering
+    business_criticality: medium
+    prompts:
+      - prompt-002
+    shared_assets:
+      - incident-report-template
+      - escalation-matrix
+    integrations:
+      - integration-002
+    has_parallel_run_plan: true
+    tested_with_real_workflow: false
+
+  - id: workflow-003
+    name: marketing-image-generation
+    owner: Marketing
+    business_criticality: high
+    prompts:
+      - prompt-003
+    shared_assets:
+      - campaign-style-guide
+      - generated-image-archive
+    integrations:
+      - integration-003
+    has_parallel_run_plan: false
+    tested_with_real_workflow: false

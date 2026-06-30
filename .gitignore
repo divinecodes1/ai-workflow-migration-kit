@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+local.db
+migration_report.md
+dist/
+build/
+*.egg-info/
+.env
+.DS_Store
+coverage.xml
+htmlcov/

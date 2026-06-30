@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-workflow-migration-api
+  namespace: ai-migration
+spec:
+  type: ClusterIP
+  selector:
+    app: ai-workflow-migration-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000

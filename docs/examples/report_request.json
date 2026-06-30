@@ -1,0 +1,38 @@
+{
+  "title": "AI Workflow Migration Report",
+  "prompts": [
+    {
+      "id": "prompt-001",
+      "title": "Support Summary",
+      "owner": "Support Operations",
+      "use_case": "Summarize support chat",
+      "content": "Role: You are a support assistant. Context: The user provides a chat transcript. Task: Summarize the issue. Constraints: Keep under 100 words. Output: Return 3 bullet points.",
+      "expected_output": "3 bullet points",
+      "tags": ["support"]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "workflow-001",
+      "name": "support-summary",
+      "owner": "Support Operations",
+      "business_criticality": "medium",
+      "prompts": ["prompt-001"],
+      "shared_assets": ["summary-template"],
+      "integrations": ["crm-api"],
+      "has_parallel_run_plan": true,
+      "tested_with_real_workflow": true
+    }
+  ],
+  "integrations": [
+    {
+      "id": "integration-001",
+      "name": "CRM API",
+      "source_platform": "Old AI Platform",
+      "target_platform": "New AI Platform",
+      "authentication": "API token",
+      "migration_status": "ready",
+      "notes": "Validated in staging"
+    }
+  ]
+}
