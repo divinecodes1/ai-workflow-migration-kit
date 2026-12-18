@@ -13,6 +13,7 @@ COPY src ./src
 COPY prompt_vault ./prompt_vault
 COPY samples ./samples
 COPY migrations ./migrations
+COPY scripts ./scripts
 
 RUN pip install --upgrade pip && pip install .
 

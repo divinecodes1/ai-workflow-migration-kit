@@ -10,9 +10,7 @@ services:
     region: frankfurt
     healthCheckPath: /health
     autoDeploy: true
-    dockerCommand: >-
-      sh -c "alembic -c migrations/alembic.ini upgrade head &&
-      uvicorn ai_migration_platform.main:create_app --factory --host 0.0.0.0 --port ${PORT:-8000}"
+    dockerCommand: sh /app/scripts/render-start.sh
     envVars:
       - key: APP_ENV
         value: prod
